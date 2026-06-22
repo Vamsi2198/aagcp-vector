@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AAGCP-Vector API UI</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; padding: 0; background: #111; color: #eee; }
+    header { padding: 20px; background: #1f1f2b; border-bottom: 2px solid #444; }
+    header h1 { margin: 0; font-size: 1.6rem; }
+    header p { margin: 6px 0 0; color: #bbb; }
+    main { display: grid; gap: 16px; padding: 20px; }
+    section { background: #171728; border: 1px solid #333; border-radius: 10px; padding: 16px; }
+    section h2 { margin-top: 0; font-size: 1.1rem; color: #f8f8ff; }
+    label { display: block; margin-top: 10px; color: #ccc; }
+    input, textarea, select { width: 100%; padding: 10px; margin-top: 6px; border: 1px solid #444; border-radius: 6px; background: #0f1018; color: #eee; }
+    button { cursor: pointer; background: #3b82f6; color: white; border: none; border-radius: 8px; padding: 10px 16px; margin-top: 12px; }
+    button:hover { background: #2563eb; }
+    #terminal { background: #0d0d15; border: 1px solid #333; border-radius: 12px; min-height: 280px; padding: 16px; overflow: auto; font-family: Consolas, monospace; color: #d7d7d7; }
+    .cmd { color: #8bd5ff; }
+    .success { color: #7ef192; }
+    .error { color: #ff7f7f; }
+    .output { white-space: pre-wrap; margin-top: 8px; }
+    .small { font-size: 0.9rem; color: #aaa; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>AAGCP-Vector API Tester</h1>
+    <p>Call the API endpoints directly and see JSON output below.</p>
+  </header>
+  <main>
+    <section>
+      <h2>Health Check</h2>
+      <button onclick="callHealth()">Call /health</button>
+    </section>
+
+    <section>
+      <h2>Ingest Document</h2>
+      <label>Document ID</label>
+      <input id="ingestDocId" value="rec_001" />
+      <label>Text</label>
+      <textarea id="ingestText" rows="4">Patient Ramesh Iyer, Aadhaar 4521 8834 9912, phone +91 9845012345, MRN-100234, diagnosed with Type 2 Diabetes.</textarea>
+      <label>Person Lexicon (comma-separated)</label>
+      <input id="ingestLexicon" value="Ramesh Iyer, Dr. Anil Kumar" />
+      <button onclick="callIngest()">Call /ingest</button>
+    </section>
+
+    <section>
+      <h2>Query</h2>
+      <label>Role</label>
+      <select id="queryRole">
+        <option>ANALYST_ROLE</option>
+        <option>HR_ROLE</option>
+        <option>COMPLIANCE_OFFICER</option>
+        <option>ADMIN</option>
+        <option>PUBLIC</option>
+      </select>
+      <label>Query Text</label>
+      <input id="queryText" value="patients diagnosed with type 2 diabetes" />
+      <label>Top K</label>
+      <input id="queryTopK" type="number" value="3" />
+      <button onclick="callQuery()">Call /query</button>
+    </section>
+
+    <section>
+      <h2>GDPR Erase</h2>
+      <label>Subject Name</label>
+      <input id="eraseSubject" value="Ramesh Iyer" />
+      <label>Requester</label>
+      <input id="eraseRequester" value="dpo@company.example" />
+      <button onclick="callErase()">Call /erase</button>
+    </section>
+
+    <section>
+      <h2>Audit / Stats / Policy</h2>
+      <button onclick="callAudit()">Call /audit</button>
+      <button onclick="callStats()">Call /stats</button>
+      <button onclick="callPolicy()">Call /policy</button>
+    </section>
+
+    <section>
+      <h2>Natural Language Command</h2>
+      <label>Command</label>
+      <input id="nlCommand" value="verify audit" />
+      <button onclick="callNlCommand()">Call /nl-command</button>
+    </section>
+
+    <section>
+      <h2>Terminal Output</h2>
+      <button onclick="clearTerminal()">Clear terminal</button>
+      <div id="terminal">Ready. Click a button to call the API.</div>
+    </section>
+  </main>
+
+  <script>
+    const term = document.getElementById('terminal');
+
+    function appendLine(text, className='') {
+      const line = document.createElement('div');
+      line.textContent = text;
+      if (className) line.className = className;
+      term.appendChild(line);
+      term.scrollTop = term.scrollHeight;
+    }
+
+    function appendOutput(obj) {
+      const pre = document.createElement('pre');
+      pre.textContent = JSON.stringify(obj, null, 2);
+      pre.className = 'output';
+      term.appendChild(pre);
+      term.scrollTop = term.scrollHeight;
+    }
+
+    function clearTerminal() {
+      term.innerHTML = '';
+      appendLine('Terminal cleared.');
+    }
+
+    async function callApi(path, options) {
+      appendLine(`> ${path}`, 'cmd');
+      try {
+        const res = await fetch(path, options);
+        const text = await res.text();
+        const contentType = res.headers.get('content-type') || '';
+        if (res.ok) {
+          if (contentType.includes('application/json')) {
+            appendOutput(JSON.parse(text));
+          } else {
+            appendLine(text);
+          }
+        } else {
+          appendLine(`ERROR ${res.status}: ${text}`, 'error');
+        }
+      } catch (err) {
+        appendLine(`FETCH ERROR: ${err.message}`, 'error');
+      }
+    }
+
+    function callHealth() {
+      callApi('/health');
+    }
+
+    function callIngest() {
+      const docId = document.getElementById('ingestDocId').value;
+      const text = document.getElementById('ingestText').value;
+      const lexicon = document.getElementById('ingestLexicon').value
+        .split(',')
+        .map(s => s.trim())
+        .filter(Boolean);
+      callApi('/ingest', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ doc_id: docId, text, person_lexicon: lexicon })
+      });
+    }
+
+    function callQuery() {
+      const role = document.getElementById('queryRole').value;
+      const query = document.getElementById('queryText').value;
+      const top_k = parseInt(document.getElementById('queryTopK').value, 10) || 3;
+      callApi('/query', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ role, query, top_k, include_scores: true })
+      });
+    }
+
+    function callErase() {
+      const subject_name = document.getElementById('eraseSubject').value;
+      const requester = document.getElementById('eraseRequester').value;
+      callApi('/erase', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ subject_name, requester })
+      });
+    }
+
+    function callAudit() {
+      callApi('/audit');
+    }
+
+    function callStats() {
+      callApi('/stats');
+    }
+
+    function callPolicy() {
+      callApi('/policy');
+    }
+
+    function callNlCommand() {
+      const command = document.getElementById('nlCommand').value;
+      callApi('/nl-command', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ command })
+      });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+{
+  "store": {
+    "<MRN_461a3c81>": {
+      "type": "MRN",
+      "value": "MRN-100234",
+      "subject": "Ramesh Iyer"
+    },
+    "<IN_PHONE_3446f317>": {
+      "type": "IN_PHONE",
+      "value": "+91 9845012345",
+      "subject": "Ramesh Iyer"
+    },
+    "<AADHAAR_2917ede1>": {
+      "type": "AADHAAR",
+      "value": "4521 8834 9912",
+      "subject": "Ramesh Iyer"
+    },
+    "<PERSON_8b92a6d1>": {
+      "type": "PERSON",
+      "value": "Ramesh Iyer",
+      "subject": "Ramesh Iyer"
+    }
+  },
+  "subjects": {
+    "Ramesh Iyer": [
+      "<MRN_461a3c81>",
+      "<IN_PHONE_3446f317>",
+      "<AADHAAR_2917ede1>",
+      "<PERSON_8b92a6d1>"
+    ]
+  },
+  "shredded": []
+}

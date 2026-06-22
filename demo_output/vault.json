@@ -1,0 +1,140 @@
+{
+  "store": {
+    "<PERSON_e3178347>": {
+      "type": "PERSON",
+      "value": "Anil Kumar",
+      "subject": null
+    },
+    "<MRN_34c5a705>": {
+      "type": "MRN",
+      "value": "MRN-100871",
+      "subject": "Priya Sharma"
+    },
+    "<EMAIL_9be37204>": {
+      "type": "EMAIL",
+      "value": "priya.sharma@gmail.com",
+      "subject": "Priya Sharma"
+    },
+    "<PAN_58cee3a3>": {
+      "type": "PAN",
+      "value": "ABCDE1234F",
+      "subject": "Priya Sharma"
+    },
+    "<PERSON_5f6be537>": {
+      "type": "PERSON",
+      "value": "Priya Sharma",
+      "subject": "Priya Sharma"
+    },
+    "<PERSON_c29997ce>": {
+      "type": "PERSON",
+      "value": "Sunita Rao",
+      "subject": null
+    },
+    "<MRN_a8b6d0d1>": {
+      "type": "MRN",
+      "value": "MRN-101422",
+      "subject": "Arjun Mehta"
+    },
+    "<IN_PHONE_26f1928e>": {
+      "type": "IN_PHONE",
+      "value": "9867554321",
+      "subject": "Arjun Mehta"
+    },
+    "<AADHAAR_7cbf2964>": {
+      "type": "AADHAAR",
+      "value": "7733 1029 5566",
+      "subject": "Arjun Mehta"
+    },
+    "<PERSON_6d534ce7>": {
+      "type": "PERSON",
+      "value": "Arjun Mehta",
+      "subject": "Arjun Mehta"
+    },
+    "<MRN_5708cb4d>": {
+      "type": "MRN",
+      "value": "MRN-102001",
+      "subject": "Kavya Nair"
+    },
+    "<EMAIL_3abee7d8>": {
+      "type": "EMAIL",
+      "value": "kavya.n@yahoo.in",
+      "subject": "Kavya Nair"
+    },
+    "<PERSON_e7675a4d>": {
+      "type": "PERSON",
+      "value": "Kavya Nair",
+      "subject": "Kavya Nair"
+    },
+    "<MRN_a0c4241e>": {
+      "type": "MRN",
+      "value": "MRN-102388",
+      "subject": "Vikram Reddy"
+    },
+    "<IN_PHONE_6b03c310>": {
+      "type": "IN_PHONE",
+      "value": "+91 9123456780",
+      "subject": "Vikram Reddy"
+    },
+    "<AADHAAR_07f4504b>": {
+      "type": "AADHAAR",
+      "value": "9911 2233 4455",
+      "subject": "Vikram Reddy"
+    },
+    "<PERSON_40f9a050>": {
+      "type": "PERSON",
+      "value": "Vikram Reddy",
+      "subject": "Vikram Reddy"
+    },
+    "<MRN_f8153679>": {
+      "type": "MRN",
+      "value": "MRN-102990",
+      "subject": "Ananya Das"
+    },
+    "<PAN_e29b71b0>": {
+      "type": "PAN",
+      "value": "FGHIJ5678K",
+      "subject": "Ananya Das"
+    },
+    "<PERSON_0b3a8b43>": {
+      "type": "PERSON",
+      "value": "Ananya Das",
+      "subject": "Ananya Das"
+    }
+  },
+  "subjects": {
+    "Priya Sharma": [
+      "<MRN_34c5a705>",
+      "<EMAIL_9be37204>",
+      "<PAN_58cee3a3>",
+      "<PERSON_5f6be537>"
+    ],
+    "Arjun Mehta": [
+      "<MRN_a8b6d0d1>",
+      "<IN_PHONE_26f1928e>",
+      "<AADHAAR_7cbf2964>",
+      "<PERSON_6d534ce7>"
+    ],
+    "Kavya Nair": [
+      "<MRN_5708cb4d>",
+      "<EMAIL_3abee7d8>",
+      "<PERSON_e7675a4d>"
+    ],
+    "Vikram Reddy": [
+      "<MRN_a0c4241e>",
+      "<IN_PHONE_6b03c310>",
+      "<AADHAAR_07f4504b>",
+      "<PERSON_40f9a050>"
+    ],
+    "Ananya Das": [
+      "<MRN_f8153679>",
+      "<PAN_e29b71b0>",
+      "<PERSON_0b3a8b43>"
+    ]
+  },
+  "shredded": [
+    "<MRN_bee4cb62>",
+    "<IN_PHONE_1022966b>",
+    "<AADHAAR_1587cd6a>",
+    "<PERSON_c9f0a12c>"
+  ]
+}
